@@ -166,6 +166,7 @@ export class ZulipClient {
         lastError = err;
         if (err instanceof ZulipError) {
           if (err.code === 'RATE_LIMITED') {
+            if (attempt === this.config.maxRetries) throw err;
             const delay = Math.min(1000 * Math.pow(2, attempt), 30000);
             await new Promise(res => setTimeout(res, delay));
             continue;
